@@ -4,13 +4,12 @@
 name: Java CI with Maven on Pull Request
 
 on:
-  pull_request:
-    branches: [ develop ]
+- push
 
 jobs:
   build:
 
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
 
     steps:
     - uses: actions/checkout@v2
@@ -21,3 +20,9 @@ jobs:
         distribution: 'adopt'
     - name: Build with Maven
       run: mvn clean verify --no-transfer-progress --batch-mode --settings etc/settings.xml -Dmaven.javadoc.skip=true -Dfmt.skip=true;
+    strategy:
+      matrix:
+        os:
+        - ubuntu-latest
+        - macos-latest
+        - windows-latest
